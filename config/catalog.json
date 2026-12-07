@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "description": "Open catalog data. Prices and discount rules are public and are encrypted by the server with the account public key only when they enter the homomorphic computation.",
+  "products": [
+    {
+      "product_id": "kopi-gayo-250g",
+      "name": "Kopi Gayo 250 g",
+      "unit_price": 12500
+    },
+    {
+      "product_id": "teh-melati-100g",
+      "name": "Teh Melati 100 g",
+      "unit_price": 8500
+    },
+    {
+      "product_id": "gula-aren-500g",
+      "name": "Gula Aren 500 g",
+      "unit_price": 15000
+    },
+    {
+      "product_id": "cokelat-bubuk-200g",
+      "name": "Cokelat Bubuk 200 g",
+      "unit_price": 22000
+    },
+    {
+      "product_id": "keripik-singkong-150g",
+      "name": "Keripik Singkong 150 g",
+      "unit_price": 7500
+    }
+  ],
+  "discount_codes": [
+    {
+      "code_id": "PROMO10",
+      "description": "10% percentage discount",
+      "percent": 0.1,
+      "fixed_amount": 0
+    },
+    {
+      "code_id": "HEMAT5K",
+      "description": "Rp5.000 fixed discount",
+      "percent": 0,
+      "fixed_amount": 5000
+    },
+    {
+      "code_id": "COMBO10-500",
+      "description": "10% plus Rp500 fixed discount",
+      "percent": 0.1,
+      "fixed_amount": 500
+    }
+  ]
+}

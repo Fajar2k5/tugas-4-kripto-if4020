@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "description": "Server-side allow-list of CKKS profiles for TenSEAL (Microsoft SEAL tc128). Separated from application logic.",
+  "profiles": {
+    "compact": {
+      "description": "N=8192, 128-bit security (200 <= 218 bits), scale 2^40, multiplicative depth 2. Fast profile supporting 5+ sequential transactions because balance updates use subtraction only.",
+      "poly_modulus_degree": 8192,
+      "coeff_mod_bit_sizes": [60, 40, 40, 60],
+      "scale_bits": 40,
+      "security_level": "tc128"
+    },
+    "standard": {
+      "description": "N=16384, 128-bit security (320 <= 438 bits), scale 2^50, multiplicative depth 4. Higher precision and slot capacity, supporting 5+ sequential transactions.",
+      "poly_modulus_degree": 16384,
+      "coeff_mod_bit_sizes": [60, 50, 50, 50, 50, 60],
+      "scale_bits": 50,
+      "security_level": "tc128"
+    }
+  }
+}
