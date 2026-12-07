@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/kirakuin/kripto4/tugas-4-kripto-if4020
+configfile: pyproject.toml
+testpaths: tests
+collected 8 items
+
+tests/test_server.py::test_u10_unactivated_account_returns_404 PASSED    [ 12%]
+tests/test_server.py::test_activation_rejects_secret_keys_and_invalid_inputs PASSED [ 25%]
+tests/test_server.py::test_u03_account_isolation_and_5_sequential_transactions_compact PASSED [ 37%]
+tests/test_server.py::test_second_profile_standard_5_sequential_transactions PASSED [ 50%]
+tests/test_server.py::test_u08_malformed_payloads_return_400_without_mutating_state PASSED [ 62%]
+tests/test_server.py::test_u08_structurally_valid_tampered_ciphertext_is_not_authenticated PASSED [ 75%]
+tests/test_server.py::test_simd_quote_8_slots_padding_and_overflow PASSED [ 87%]
+tests/test_server.py::test_persistent_storage_survives_restart PASSED    [100%]
+
+========================= 8 passed in 3.75s =========================
