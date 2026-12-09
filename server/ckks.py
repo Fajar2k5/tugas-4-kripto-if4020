@@ -1,15 +1,13 @@
 from __future__ import annotations
 
-import base64
-import binascii
 import math
 from typing import Any
 
 import tenseal as ts
 
-from .config import ProfileConfig
+from shared.serialization import MAX_BLOB_BYTES, decode_b64 as decode_blob, encode_b64
 
-MAX_BLOB_BYTES = 48 * 1024 * 1024
+from .config import ProfileConfig
 
 
 class ApiError(Exception):
@@ -23,21 +21,10 @@ class ApiError(Exception):
 
 def decode_b64(value: str, field: str, max_bytes: int = MAX_BLOB_BYTES) -> bytes:
     """Strict RFC 4648 canonical Base64 decoding (no whitespace or malformed padding)."""
-    if not isinstance(value, str) or not value or len(value) % 4 != 0:
-        raise ApiError(400, "INVALID_BASE64", f"{field} is not canonical RFC 4648 Base64.", {"field": field})
     try:
-        raw = base64.b64decode(value.encode("ascii"), validate=True)
-    except (binascii.Error, UnicodeEncodeError):
-        raise ApiError(400, "INVALID_BASE64", f"{field} is not canonical RFC 4648 Base64.", {"field": field})
-    if not raw or base64.b64encode(raw).decode("ascii") != value:
-        raise ApiError(400, "INVALID_BASE64", f"{field} is not canonical RFC 4648 Base64.", {"field": field})
-    if len(raw) > max_bytes:
-        raise ApiError(400, "INVALID_BASE64", f"{field} exceeds maximum serialized size.", {"field": field})
-    return raw
-
-
-def encode_b64(raw: bytes) -> str:
-    return base64.b64encode(raw).decode("ascii")
+        return decode_blob(value, max_bytes)
+    except ValueError as exc:
+        raise ApiError(400, "INVALID_BASE64", f"{field}: {exc}", {"field": field}) from exc
 
 
 def load_public_context(

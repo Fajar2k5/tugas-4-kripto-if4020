@@ -29,6 +29,27 @@ ZERO_TOLERANCE = 1e-3
 SECRET_MARKERS = ("secret", "sk", "private")
 
 
+@pytest.mark.parametrize("profile", ["compact", "standard"])
+def test_simd_client_quote_preserves_balance_and_history(make_shop, profile):
+    shop = make_shop()
+    user = f"batch-{profile}"
+    shop.create_account(user, profile)
+    before = shop.api.check_balance(user)["balance"]
+    result = shop.simd_quote(user, [
+        {"product_id": "kopi-gayo-250g", "discount_code_id": "COMBO10-500"},
+        {"product_id": "teh-melati-100g", "discount_code_id": None},
+    ], [2, 1], pad_to=4)
+    assert result["item_count"] == 2 and result["vector_size"] == 4
+    for bill, expected in zip(result["bills"], [22000, 8500], strict=True):
+        assert abs(bill["raw"] - expected) <= float(TOLERANCE[profile])
+    assert shop.api.check_balance(user)["balance"] == before
+    assert shop.api.get_transact(user)["transactions"] == []
+    with pytest.raises(ClientError, match="same length"):
+        shop.simd_quote(user, [], [1])
+    with pytest.raises(ClientError, match="Unknown product"):
+        shop.simd_quote(user, [{"product_id": "missing"}], [1])
+
+
 class RecordingAPI(ServerAPI):
     """ServerAPI that keeps every outgoing request so tests can inspect what leaves the client."""
 

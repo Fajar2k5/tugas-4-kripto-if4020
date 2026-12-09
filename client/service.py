@@ -10,6 +10,7 @@ from .config import Settings
 from .crypto import ClientCrypto, CryptoError, KeyBundle, b64encode, detect_profile
 from .idmap import NO_DISCOUNT
 from .keystore import KeyStore, validate_user_id
+from .simd import decrypt_batch, encrypt_batch
 
 NEGATIVE_EPSILON = 0.005
 PREVIEW_HEAD = 48
@@ -222,6 +223,31 @@ class ShopClient:
             "bill_ciphertext": preview_b64(response["bill"]),
             **self._balance_view(user_id, crypto, response["balance"]),
             "exchange": {"request": shorten(request), "response": shorten(response)},
+        }
+
+    def simd_quote(
+        self, user_id: str, items: list[dict], quantities: list[float], *, pad_to: int | None = None
+    ) -> dict:
+        """Quote independent bills in slot order, without changing balance or history."""
+        crypto = self.session(user_id)
+        if len(items) != len(quantities):
+            raise ClientError(400, "INVALID_BATCH", "items and quantities must have the same length.")
+        batch = encrypt_batch(crypto, quantities, pad_to=pad_to)
+        for item, quantity in zip(items, quantities, strict=True):
+            product = item.get("product_id")
+            discount = item.get("discount_code_id")
+            if product not in self.settings.products:
+                raise ClientError(400, "UNKNOWN_PRODUCT", f'Unknown product_id "{product}".')
+            if discount is not None and discount not in self.settings.discounts:
+                raise ClientError(400, "UNKNOWN_DISCOUNT_CODE", f'Unknown discount_code_id "{discount}".')
+            expected = self.settings.reference_bill(product, Decimal(str(quantity)), discount)
+            self._check_range(crypto, float(expected), "Bill")
+        response = self.api.simd_quote(user_id, items, batch.quantities)
+        values = decrypt_batch(crypto, response["bill"], batch)
+        return {
+            "user_id": user_id, "item_count": batch.item_count, "vector_size": batch.vector_size,
+            "bills": [money(value) for value in values],
+            "bill_ciphertext": preview_b64(response["bill"]),
         }
 
     def history(self, user_id: str) -> dict:

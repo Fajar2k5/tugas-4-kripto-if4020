@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-import base64
-import binascii
 from collections.abc import Sequence
 from dataclasses import dataclass
 
 import tenseal as ts
+
+from shared.serialization import decode_b64, encode_b64
 
 from .config import Profile
 
@@ -24,13 +24,13 @@ class CryptoError(Exception):
 
 
 def b64encode(raw: bytes) -> str:
-    return base64.b64encode(raw).decode("ascii")
+    return encode_b64(raw)
 
 
 def b64decode(value: str) -> bytes:
     try:
-        return base64.b64decode(value.encode("ascii"), validate=True)
-    except (binascii.Error, UnicodeEncodeError) as exc:
+        return decode_b64(value)
+    except ValueError as exc:
         raise CryptoError("Value is not valid Base64.") from exc
 
 

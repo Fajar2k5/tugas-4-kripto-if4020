@@ -171,9 +171,9 @@ Skrip skenario, akurasi, *benchmark*, dan contoh muatan menjalankan server sebag
 | U04 | Topup berulang | `test_u04_repeated_topup_integer_and_decimal` (kedua profil) |
 | U05 | Transaksi dan riwayat | `test_u05_discounts_and_history` (diskon persen, potongan tetap, kombinasi, tanpa diskon; kedua profil) |
 | U06 | Saldo tidak mencukupi | `test_u06_insufficient_balance_detected_as_negative_on_client` |
-| U07 | Batas kedalaman perkalian | Disusun bersama modul *benchmark* parameter |
+| U07 | Batas kedalaman perkalian | `tests/test_ckks_parameters_simd.py`: compact menolak perkalian ke-3, standard ke-5 (`scale out of bounds`); level, scale, dan galat tiap tahap di `tests/results/ckks_benchmarks/diagnostics.json` |
 | U08 | Muatan dan ciphertext tidak valid | `tests/test_server.py::test_u08_*` |
-| U09 | Kunci evaluasi berbeda | Disusun bersama modul *benchmark* parameter; validasi impor klien menolak `relin.key` dari pasangan kunci lain (`test_import_rejects_mismatched_or_corrupted_keys`) |
+| U09 | Kunci evaluasi berbeda | `tests/test_ckks_parameters_simd.py`: rk akun lain diterima pustaka tetapi hasil dekripsi salah; kontrol rk benar sesuai acuan. Hasil mentah di `tests/results/ckks_benchmarks/diagnostics.json` |
 | U10 | Akun belum aktif | `tests/test_server.py::test_u10_unactivated_account_returns_404` |
 
 **Batas galat yang ditetapkan sebelum pengujian:** $e_{abs} \le 0{,}5$ rupiah untuk `compact` dan $e_{abs} \le 0{,}01$ rupiah untuk `standard`, dengan $e_{abs} = \lvert y - \hat{y} \rvert$ dan $e_{rel} = e_{abs} / \lvert y \rvert$ untuk $y \ne 0$. Acuan dihitung dengan `decimal.Decimal`, dan galat dicatat dari nilai dekripsi mentah sebelum pembulatan tampilan.
@@ -216,6 +216,27 @@ tests/
   results/                  Data mentah dan ringkasan hasil
 docs/gui/                   Tangkapan layar GUI
 ```
+
+## Parameter, SIMD, dan Benchmark CKKS
+
+Detail implementasi, dasar teori, kontrak padding, analisis parameter, dan cara
+reproduksi tersedia di [dokumen parameter dan SIMD](docs/ckks-parameters-simd.md).
+Modul `client/simd.py` menyediakan packing satu ciphertext, padding nol opsional,
+penolakan overflow, dan decoding slot aktif. `ShopClient.simd_quote(...)` memakai
+endpoint `/simd/quote` yang tersedia tanpa mengubah saldo/riwayat.
+Serialisasi Base64 klien dan server memakai `shared/serialization.py`.
+
+```bash
+uv run pytest tests/test_ckks_parameters_simd.py -q
+uv run python tests/run_ckks_benchmarks.py
+```
+
+Runner menggunakan kedua profil dengan 5 warmup dan 30 iterasi, mencatat U07/U09,
+micro-benchmark keygen/crypto/evaluator, ukuran artefak, serta perbandingan SIMD
+2/8 tagihan dengan evaluasi satu per satu (evaluator dan HTTP end-to-end).
+[Ringkasan hasil](tests/results/ckks_benchmarks/summary.md) dan data CSV/JSON di folder yang
+sama dapat digunakan untuk kompilasi laporan. Pengukuran tidak menyimpan material
+kunci; hanya ukurannya. Jalankan benchmark tanpa proses pengujian berat lain.
 
 ## Catatan Keamanan
 

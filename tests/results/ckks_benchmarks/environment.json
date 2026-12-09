@@ -1,0 +1,7 @@
+{
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cores": "16",
+  "os": "Windows 10",
+  "python": "3.11.12",
+  "tenseal": "0.3.18"
+}
