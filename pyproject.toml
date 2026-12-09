@@ -1,7 +1,7 @@
 [project]
 name = "ckks-store-server"
 version = "1.0.0"
-description = "CKKS server evaluator and FastAPI REST API for Tugas 4 IF4020 (Fajar portion)."
+description = "CKKS online store: client crypto + web GUI and server evaluator + REST API for Tugas 4 IF4020."
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 dependencies = [
@@ -9,12 +9,13 @@ dependencies = [
     "uvicorn[standard]>=0.30.0,<1.0.0",
     "tenseal>=0.3.14,<0.4.0",
     "pydantic>=2.7.0,<3.0.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.9",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
-    "httpx>=0.27.0",
 ]
 
 [tool.pytest.ini_options]

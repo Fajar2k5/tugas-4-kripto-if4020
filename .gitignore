@@ -8,3 +8,6 @@ data/*.sqlite
 _site/
 .DS_Store
 *.log
+client_data/
+*-keys.zip
+secret.key
