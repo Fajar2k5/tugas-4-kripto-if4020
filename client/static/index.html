@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKKS Store - Klien Lokal</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>CKKS Store</h1>
+      <p class="subtitle">Klien lokal: pembangkitan kunci, enkripsi, dan dekripsi berlangsung di perangkat ini</p>
+    </div>
+    <div class="server-status" id="server-status">
+      <span class="dot"></span>
+      <span id="server-label">Memeriksa server...</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Akun Aktif</h2>
+        <select id="account-select"></select>
+        <p class="muted" id="account-meta">Belum ada akun lokal.</p>
+      </section>
+
+      <section class="card">
+        <h2>Aktivasi Akun Baru</h2>
+        <form id="form-create">
+          <label>ID pengguna
+            <input name="user_id" required pattern="[A-Za-z0-9][A-Za-z0-9._:\-]{0,63}" placeholder="contoh: andrew">
+          </label>
+          <label>Profil CKKS
+            <select name="profile" id="profile-select"></select>
+          </label>
+          <p class="muted small" id="profile-desc"></p>
+          <button type="submit">Bangkitkan kunci &amp; aktivasi</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Ekspor Kunci</h2>
+        <p class="muted small">secret.key hanya disimpan di perangkat ini dan tidak pernah dikirim ke server.</p>
+        <a class="button secondary" id="export-zip" href="#">Unduh bundel (.zip)</a>
+        <div class="file-links" id="export-files"></div>
+      </section>
+
+      <section class="card">
+        <h2>Impor Kunci</h2>
+        <form id="form-import">
+          <label>ID pengguna <span class="muted">(opsional jika memakai bundel .zip)</span>
+            <input name="user_id" pattern="[A-Za-z0-9][A-Za-z0-9._:\-]{0,63}">
+          </label>
+          <label>Bundel .zip
+            <input type="file" name="bundle" accept=".zip">
+          </label>
+          <details>
+            <summary>atau unggah berkas satu per satu</summary>
+            <label>params.bin <input type="file" name="params"></label>
+            <label>secret.key <input type="file" name="secret"></label>
+            <label>public.key <input type="file" name="public"></label>
+            <label>relin.key <input type="file" name="relin"></label>
+          </details>
+          <button type="submit">Impor &amp; verifikasi</button>
+        </form>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="alert danger hidden" id="alert-negative">
+        <strong>Saldo negatif.</strong> Tagihan melebihi saldo yang tersedia. Server tetap mengurangi saldo karena tidak dapat membaca nilai terenkripsi; kondisi ini hanya terdeteksi di klien setelah dekripsi.
+      </div>
+      <div class="alert warning hidden" id="alert-range"></div>
+      <div class="alert error hidden" id="alert-error"></div>
+
+      <nav class="tabs" id="tabs">
+        <button data-tab="balance" class="active">Cek Saldo</button>
+        <button data-tab="topup">Top Up</button>
+        <button data-tab="transact">Transaksi</button>
+        <button data-tab="history">Riwayat</button>
+      </nav>
+
+      <div class="panel" data-panel="balance">
+        <div class="panel-head">
+          <p class="muted">Mengambil ciphertext saldo dari server lalu mendekripsinya dengan secret key lokal.</p>
+          <button id="btn-balance">Cek saldo</button>
+        </div>
+        <div class="result" id="result-balance"></div>
+      </div>
+
+      <div class="panel hidden" data-panel="topup">
+        <form id="form-topup" class="inline-form">
+          <label>Nominal top up (Rp)
+            <input name="amount" type="number" min="0.01" step="0.01" required placeholder="100000">
+          </label>
+          <button type="submit">Enkripsi &amp; kirim</button>
+        </form>
+        <div class="result" id="result-topup"></div>
+      </div>
+
+      <div class="panel hidden" data-panel="transact">
+        <form id="form-transact" class="inline-form">
+          <label>Produk
+            <select name="product_id" id="product-select"></select>
+          </label>
+          <label>Kuantitas
+            <input name="quantity" type="number" min="1" step="1" value="1" required>
+          </label>
+          <label>Kode diskon
+            <select name="discount_code_id" id="discount-select"></select>
+          </label>
+          <button type="submit">Beli</button>
+        </form>
+        <p class="muted small" id="bill-estimate"></p>
+        <div class="result" id="result-transact"></div>
+      </div>
+
+      <div class="panel hidden" data-panel="history">
+        <div class="panel-head">
+          <p class="muted">Metadata [ID produk, kuantitas, ID diskon] dan tagihan didekripsi di klien. ID dipulihkan dengan pembulatan ke bilangan bulat terdekat.</p>
+          <button id="btn-history">Muat riwayat</button>
+        </div>
+        <div class="result" id="result-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
