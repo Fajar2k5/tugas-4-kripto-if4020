@@ -1,0 +1,136 @@
+{
+  "Activate (POST /activate)": {
+    "request": {
+      "user_id": "sample-user",
+      "profile": "compact",
+      "public_context": "ClVeoRAEAwIAAFUAAAAAAAAAKLUv/SCJ5QEAdAICACAABABe...HWsDCrEOMJOqSg4= (2479568 chars)",
+      "balance": "CgEBEqSeFF6hEAQDAgAAJA8FAAAAAAAotS/9oGEABgCsWw6O...UloLGQAAAAAAAHBC (442096 chars)"
+    },
+    "response": {
+      "user_id": "sample-user",
+      "status": "active",
+      "profile": "compact",
+      "balance": "CgEBEqSeFF6hEAQDAgAAJA8FAAAAAAAotS/9oGEABgCsWw6O...UloLGQAAAAAAAHBC (442096 chars)"
+    },
+    "decrypted_on_client": {
+      "balance": {
+        "raw": -1.229558900067425e-10,
+        "display": 0.0
+      },
+      "negative": false
+    }
+  },
+  "Topup (POST /topup) amount=100000": {
+    "request": {
+      "user_id": "sample-user",
+      "amount": "CgEBEpueFF6hEAQDAgAAGw8FAAAAAAAotS/9oGEABgAMXA6O...Sz8BGQAAAAAAAHBC (442084 chars)"
+    },
+    "response": {
+      "user_id": "sample-user",
+      "balance": "CgEBEsieFF6hEAQDAgAASA8FAAAAAAAotS/9oGEABgA0Wg6O...XvEJGQAAAAAAAHBC (442144 chars)"
+    },
+    "decrypted_on_client": {
+      "balance": {
+        "raw": 100000.00000000064,
+        "display": 100000.0
+      },
+      "negative": false
+    }
+  },
+  "Transact (POST /transact) kopi-gayo-250g x2 COMBO10-500": {
+    "request": {
+      "user_id": "sample-user",
+      "product_id": "kopi-gayo-250g",
+      "discount_code_id": "COMBO10-500",
+      "transaction_id": "tx-2f9a74d468e34ff9aa2d363099f7aae8",
+      "quantity": "CgEBEombFF6hEAQDAgAAiQ0FAAAAAAAotS/9oGEABgCMXA6O...6RpwGQAAAAAAAHBC (441548 chars)",
+      "metadata": "CgEDEsmaFF6hEAQDAgAASQ0FAAAAAAAotS/9oGEABgD8Wg6O...fAEZAAAAAAAAcEI= (441464 chars)"
+    },
+    "response": {
+      "user_id": "sample-user",
+      "transaction_id": "tx-2f9a74d468e34ff9aa2d363099f7aae8",
+      "product_id": "kopi-gayo-250g",
+      "discount_code_id": "COMBO10-500",
+      "bill": "CgEBEoCBCF6hEAQDAgAAgAACAAAAAAAotS/9oGEAAgAAABB2...AQAZAAAAAAAAcEI= (174956 chars)",
+      "balance": "CgEBEoCBCF6hEAQDAgAAgAACAAAAAAAotS/9oGEAAgAAABB2...bAUZAAAAAAAAcEI= (174956 chars)",
+      "created_at": "2026-12-09T04:54:24.097823Z"
+    },
+    "decrypted_on_client": {
+      "balance": {
+        "raw": 77999.98185482684,
+        "display": 77999.98
+      },
+      "bill": {
+        "raw": 22000.018145173828,
+        "display": 22000.02
+      },
+      "negative": false
+    }
+  },
+  "CheckBalance (GET /check-balance)": {
+    "request": {
+      "user_id": "sample-user"
+    },
+    "response": {
+      "user_id": "sample-user",
+      "profile": "compact",
+      "balance": "CgEBEoCBCF6hEAQDAgAAgAACAAAAAAAotS/9oGEAAgAAABB2...bAUZAAAAAAAAcEI= (174956 chars)"
+    },
+    "decrypted_on_client": {
+      "balance": {
+        "raw": 77999.98185482684,
+        "display": 77999.98
+      },
+      "negative": false
+    }
+  },
+  "GetTransact (GET /get-transact)": {
+    "request": {
+      "user_id": "sample-user"
+    },
+    "response": {
+      "user_id": "sample-user",
+      "transactions": [
+        {
+          "transaction_id": "tx-2f9a74d468e34ff9aa2d363099f7aae8",
+          "product_id": "kopi-gayo-250g",
+          "discount_code_id": "COMBO10-500",
+          "metadata": "CgEDEsmaFF6hEAQDAgAASQ0FAAAAAAAotS/9oGEABgD8Wg6O...fAEZAAAAAAAAcEI= (441464 chars)",
+          "bill": "CgEBEoCBCF6hEAQDAgAAgAACAAAAAAAotS/9oGEAAgAAABB2...AQAZAAAAAAAAcEI= (174956 chars)",
+          "created_at": "2026-12-09T04:54:24.097823Z"
+        }
+      ]
+    },
+    "decrypted_on_client": {
+      "transactions": [
+        {
+          "transaction_id": "tx-2f9a74d468e34ff9aa2d363099f7aae8",
+          "bill": {
+            "raw": 22000.018145173828,
+            "display": 22000.02
+          },
+          "metadata": {
+            "product": {
+              "raw": 1.0000000020887736,
+              "value": 1,
+              "label": "kopi-gayo-250g",
+              "ok": true
+            },
+            "quantity": {
+              "raw": 2.000000000019583,
+              "value": 2,
+              "label": "2",
+              "ok": true
+            },
+            "discount": {
+              "raw": 3.000000002393427,
+              "value": 3,
+              "label": "COMBO10-500",
+              "ok": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

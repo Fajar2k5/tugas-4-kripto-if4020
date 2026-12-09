@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- ./.venv/bin/python
+cachedir: .pytest_cache
+rootdir: .
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_client.py::test_u01_activation_with_encrypted_zero_balance[compact] PASSED [  5%]
+tests/test_client.py::test_u01_activation_with_encrypted_zero_balance[standard] PASSED [ 10%]
+tests/test_client.py::test_u02_keys_and_session_survive_client_and_server_restart PASSED [ 15%]
+tests/test_client.py::test_u04_repeated_topup_integer_and_decimal[compact] PASSED [ 20%]
+tests/test_client.py::test_u04_repeated_topup_integer_and_decimal[standard] PASSED [ 25%]
+tests/test_client.py::test_u05_discounts_and_history[compact] PASSED     [ 30%]
+tests/test_client.py::test_u05_discounts_and_history[standard] PASSED    [ 35%]
+tests/test_client.py::test_u06_insufficient_balance_detected_as_negative_on_client PASSED [ 40%]
+tests/test_client.py::test_out_of_range_values_are_rejected_before_sending PASSED [ 45%]
+tests/test_client.py::test_import_rejects_mismatched_or_corrupted_keys PASSED [ 50%]
+tests/test_client.py::test_metadata_id_recovery_rounding_and_tolerance PASSED [ 55%]
+tests/test_client.py::test_local_client_service_endpoints PASSED         [ 60%]
+tests/test_server.py::test_u10_unactivated_account_returns_404 PASSED    [ 65%]
+tests/test_server.py::test_activation_rejects_secret_keys_and_invalid_inputs PASSED [ 70%]
+tests/test_server.py::test_u03_account_isolation_and_5_sequential_transactions_compact PASSED [ 75%]
+tests/test_server.py::test_second_profile_standard_5_sequential_transactions PASSED [ 80%]
+tests/test_server.py::test_u08_malformed_payloads_return_400_without_mutating_state PASSED [ 85%]
+tests/test_server.py::test_u08_structurally_valid_tampered_ciphertext_is_not_authenticated PASSED [ 90%]
+tests/test_server.py::test_simd_quote_8_slots_padding_and_overflow PASSED [ 95%]
+tests/test_server.py::test_persistent_storage_survives_restart PASSED    [100%]
+
+============================= 20 passed in 10.98s ==============================
