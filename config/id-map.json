@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "Client-side mapping from string IDs to integers encoded in the encrypted transaction metadata vector [product_int, quantity, discount_int]. A decrypted value is recovered as round(x) only when |x - round(x)| <= recovery_tolerance and the integer exists in this map.",
+  "recovery_tolerance": 0.25,
+  "products": {
+    "kopi-gayo-250g": 1,
+    "teh-melati-100g": 2,
+    "gula-aren-500g": 3,
+    "cokelat-bubuk-200g": 4,
+    "keripik-singkong-150g": 5
+  },
+  "discount_codes": {
+    "NONE": 0,
+    "PROMO10": 1,
+    "HEMAT5K": 2,
+    "COMBO10-500": 3
+  }
+}
